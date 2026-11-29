@@ -110,6 +110,11 @@ async function refreshTotalStars(): Promise<void> {
     const response = await fetch("https://raw.githubusercontent.com/AMFI-Disable/AMFI-Disable/main/assets/public-stars.json");
     if (!response.ok) throw new Error("Snapshot unavailable");
     const snapshot = await response.json();
+    if (typeof snapshot?.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(snapshot.date) ||
+        new Date(snapshot.date).toISOString().slice(0, 10) !== snapshot.date ||
+        !snapshot.repos || typeof snapshot.repos !== "object" || Array.isArray(snapshot.repos)) {
+      throw new Error("Invalid star snapshot");
+    }
     const entries = Object.entries(snapshot.repos) as [string, number][];
     if (!entries.length || !entries.every(([, n]) => Number.isSafeInteger(n) && n >= 0)) {
       throw new Error("Invalid star counts");

@@ -12,6 +12,8 @@ All notable changes, features, and fixes for this project are documented in this
 
 ### Changed
 
+- The activity section links to the public profile when a star snapshot has a missing or invalid date or repository list. 星标快照缺少有效日期或仓库列表时，活动区会保留公开个人资料链接。
+
 - Standardized workflow and job titles in `.github/workflows/deploy.yml` to Title Case.
 - Use the dated public inventory shared with the profile for star counts and chart scope. Link directly to premove practice and describe GimSell’s inventory preview.
 
