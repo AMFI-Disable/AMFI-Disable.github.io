@@ -435,17 +435,17 @@ function renderFilteredProjects(): void {
 }
 
 function openCmdPalette(): void {
-  const backdrop = document.getElementById("cmd-backdrop");
+  const backdrop = document.querySelector<HTMLDialogElement>("#cmd-backdrop");
   const input = document.getElementById("cmd-modal-input") as HTMLInputElement | null;
   if (!backdrop || !input) return;
-  backdrop.classList.add("open");
+  if (!backdrop.open) backdrop.showModal();
   input.value = "";
   renderCmdResults("");
   input.focus();
 }
 
 function closeCmdPalette(): void {
-  document.getElementById("cmd-backdrop")?.classList.remove("open");
+  document.querySelector<HTMLDialogElement>("#cmd-backdrop[open]")?.close();
 }
 
 function renderCmdResults(q: string): void {
@@ -710,12 +710,12 @@ function renderApp(): void {
       <a lang="zh-CN" hreflang="zh-CN" href="https://github.com/AMFI-Disable/AMFI-Disable/blob/main/readme.zh-cn.md">中文项目指南</a>
     </footer>
 
-    <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick Launcher">
+    <dialog id="cmd-backdrop" class="cmd-backdrop" aria-label="Quick Launcher">
       <div class="cmd-modal">
-        <input id="cmd-modal-input" class="cmd-modal-input" type="search" placeholder="Jump to project or hub (Arcade, Studio, Hangar, Terminal)..." />
+        <input autofocus aria-label="Search projects and hubs" id="cmd-modal-input" class="cmd-modal-input" type="search" placeholder="Jump to project or hub (Arcade, Studio, Hangar, Terminal)..." />
         <div id="cmd-results" class="cmd-results"></div>
       </div>
-    </div>
+    </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   `;
@@ -858,6 +858,7 @@ function renderApp(): void {
     }
     if (
       event.key === "/" &&
+      !document.querySelector("#cmd-backdrop[open]") &&
       document.activeElement?.tagName !== "INPUT" &&
       document.activeElement?.tagName !== "TEXTAREA"
     ) {

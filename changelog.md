@@ -12,6 +12,8 @@ All notable changes, features, and fixes for this project are documented in this
 
 ### Changed
 
+- Keep background controls inactive while the quick launcher is open, label its search field, and return focus on dismissal. 快速启动器打开时停用背景控件，搜索框提供无障碍名称，关闭后恢复原焦点。
+
 - The activity section links to the public profile when a star snapshot has a missing or invalid date or repository list. 星标快照缺少有效日期或仓库列表时，活动区会保留公开个人资料链接。
 
 - Standardized workflow and job titles in `.github/workflows/deploy.yml` to Title Case.
